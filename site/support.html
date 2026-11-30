@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Support | PeerPlay</title>
+<meta name="description" content="Get help with Merge Cruise.">
+<link rel="icon" href="img/peerplay.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Lilita+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="pages.css">
+</head>
+<body class="p-support">
+<header class="bar">
+  <a class="brand" href="./"><img src="img/peerplay.webp" alt="">PeerPlay</a>
+  <nav aria-label="Site">
+    <a href="./#game">Merge Cruise</a>
+    <a href="./#team">Team</a>
+    <a href="./#values">Values</a>
+    <a href="careers">Careers</a>
+    <a href="support" aria-current="page">Support</a>
+  </nav>
+  <a class="play" href="https://apps.apple.com/us/app/merge-cruise-mystery-puzzle/id6459056553">Play Merge Cruise</a>
+</header>
+<main>
+<section class="top">
+  <img class="cloud" src="img/cloud4.webp" alt="" style="left:-3%;top:26%;width:clamp(130px,20vw,300px)">
+  <img class="cloud" src="img/cloud3.webp" alt="" style="right:-2%;top:38%;width:clamp(120px,18vw,270px)">
+  <img class="cloud" src="img/cloud2.webp" alt="" style="left:24%;top:70%;width:clamp(60px,8vw,120px);opacity:.85">
+  <h1 class="title">Support</h1>
+</section>
+<div class="sheet">
+<p class="lede">Experiencing an issue with Merge Cruise? We're here to help! Whether you've encountered a technical glitch, have a question about gameplay, or need assistance with in-game purchases, our dedicated support team is ready to assist you. Simply fill out the contact form below with your details and a brief description of the issue you're facing, and we'll get back to you as soon as possible. Your enjoyment of the game is our top priority, and we strive to provide prompt and efficient support to ensure a smooth sailing experience. Thank you for playing Merge Cruise!</p>
+<form id="support-form">
+  <label for="first-name">First name</label>
+  <input id="first-name" name="first-name" type="text" maxlength="100" autocomplete="given-name">
+  <label for="user-id">User ID</label>
+  <input id="user-id" name="user-id" type="text" maxlength="100" required autocomplete="off" aria-describedby="find-id">
+  <details id="find-id">
+    <summary>How to find my User ID?</summary>
+    <ol class="steps">
+      <li><img src="img/userid-1.webp" alt="The game screen with the settings button highlighted in the top right corner" width="420" height="910" loading="lazy"><span>Find the settings button on the top right corner</span></li>
+      <li><img src="img/userid-2.webp" alt="The Settings window with the Copy icon next to the Player ID highlighted" width="420" height="910" loading="lazy"><span>Tap on the "Copy" icon near the long number (that's your User ID!)</span></li>
+      <li><img src="img/userid-3.webp" alt="The Settings window showing a check mark where the Copy icon was" width="420" height="910" loading="lazy"><span>When you see the check mark, you can go and paste it into the proper field.</span></li>
+    </ol>
+  </details>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" maxlength="250" required autocomplete="email">
+  <label for="message">Message</label>
+  <textarea id="message" name="message" rows="6" required></textarea>
+  <button class="cta" type="submit">Send by email</button>
+  <p id="sent" tabindex="-1" hidden>Your email app should have opened with the message ready to send. If it didn't, write to us at <a href="mailto:hr@peerplay.com">hr@peerplay.com</a>.</p>
+</form>
+</div>
+</main>
+<footer>
+  <a href="./">Home</a>
+  <a href="careers">Careers</a>
+  <a href="privacy">Privacy Policy</a>
+  <a href="terms">Terms of Service</a>
+  <a href="support">Support</a>
+  <small>© 2026 by PeerPlay Games Ltd.</small>
+</footer>
+<script>
+// Top-bar button goes to the visitor's own store: App Store on Apple devices, Google Play everywhere else
+if (!/iPhone|iPad|iPod|Macintosh/i.test(navigator.userAgent)) document.querySelector('.play').href = 'https://play.google.com/store/apps/details?id=com.peerplay.megamerge';
+</script>
+<script>
+const f = document.querySelector('#support-form'), done = document.querySelector('#sent');
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const v = Object.fromEntries(new FormData(f));
+  const body = `${v.message}\n\nFirst name: ${v['first-name'] || '-'}\nUser ID: ${v['user-id']}\nReply to: ${v.email}`;
+  location.href = `mailto:hr@peerplay.com?subject=${encodeURIComponent('Merge Cruise support, User ID ' + v['user-id'])}&body=${encodeURIComponent(body)}`;
+  done.hidden = false; done.focus();
+});
+</script>
+</body>
+</html>
